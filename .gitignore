@@ -43,6 +43,7 @@ secrets.*
 *.autosave
 .ipynb_checkpoints/
 /scripts/cetacean/
+/scripts/Analisis datos acusticos/Set_Date_and_Time_Detection.m
 .vscode/
 .DS_Store
 Thumbs.db

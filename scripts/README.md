@@ -11,8 +11,7 @@ currently includes tools to:
 - generate calibrated spectrograms up to 5 kHz;
 - estimate broadband SPL from SYLENCE recordings;
 - calculate one-third-octave SPL;
-- split continuous recordings into five-minute WAV files;
-- handle date and time information associated with detections.
+- split continuous recordings into five-minute WAV files.
 
 Scripts with a `q_` prefix are workflow entry points. Functions called by
 those scripts are stored beside them. Review each **User settings** section,
