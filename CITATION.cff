@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "Strait of Gibraltar Soundscape"
+type: software
+authors:
+  - family-names: "Perez Gimeno"
+    given-names: "Neus"
+    affiliation: "University Institute of Marine Research (INMAR), University of Cadiz"
+    email: "neus.perez@uca.es"
+repository-code: "https://github.com/neuspergim/strait-of-gibraltar-soundscape"
+license: MIT
+date-released: 2026-06-19

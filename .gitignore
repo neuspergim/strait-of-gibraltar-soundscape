@@ -1,24 +1,49 @@
+# Raw audio, video, archives, and large binary data
 *.wav
 *.flac
 *.mp3
+*.m4a
 *.mp4
 *.mov
 *.avi
 *.zip
 *.rar
 *.7z
+*.mat
+*.fig
+
+# Allow only reviewed public audio clips in this directory
+!characteristic-sounds/**/*.wav
+!characteristic-sounds/**/*.flac
+!characteristic-sounds/**/*.mp3
+!characteristic-sounds/**/*.m4a
+
+# Locally generated analysis products
+/analysis/
+/data/raw/
+/data/private/
+
+# Internal office documents and potentially restricted material
 *.pdf
 *.doc
 *.docx
 *.xls
 *.xlsx
+
+# Credentials and local configuration
 .env
 .env.*
 *.key
 *.pem
 credentials.*
 secrets.*
+
+# MATLAB, Jupyter, editor, and operating-system files
+*.asv
+*.autosave
+.ipynb_checkpoints/
+/scripts/cetacean/
+.vscode/
 .DS_Store
 Thumbs.db
 ~$*
-*.asv

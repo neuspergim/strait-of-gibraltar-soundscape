@@ -1,27 +1,51 @@
 # Strait of Gibraltar Soundscape
 
-Repositorio publico para documentar actividades de investigacion, herramientas
-y recursos sobre el paisaje sonoro submarino del Estrecho de Gibraltar.
+This repository documents passive acoustic monitoring and marine soundscape
+research in the Strait of Gibraltar. The work was initiated through the
+completed **SEANIMALMOVE** project and continues through new collaborations
+that expand and strengthen knowledge of this ecologically important acoustic
+environment.
 
-> Estado: estructura inicial en preparacion.
+> **Status:** Active and evolving repository. New methods, selected sounds,
+> metadata, and results will be added after scientific and licensing review.
 
-## Contenido previsto
+## Repository contents
 
-- [Catalogo de datasets](datasets/README.md)
-- [Scripts y herramientas](scripts/README.md)
-- [Investigacion](links/investigacion.md)
-- [Arte y divulgacion](links/arte-divulgacion.md)
+| Directory | Contents |
+|---|---|
+| [`scripts/`](scripts/) | MATLAB acoustic analyses and cetacean-analysis notebooks |
+| [`characteristic-sounds/`](characteristic-sounds/) | Curated short sound clips and metadata records |
+| [`data/`](data/) | Small CSV files, metadata, and data dictionaries |
+| [`figures/`](figures/) | Spectrograms, maps, and derived visual results |
+| [`methods/`](methods/) | Equipment, deployment, calibration, and processing methods |
+| [`publications/`](publications/) | Publications, DOI records, collaborations, and related links |
+| [`outreach/`](outreach/) | Education, communication, and public-engagement activities |
 
-## Colaboracion relacionada
+## Related work
 
-- [SEANIMALMOVE](https://github.com/SEANIMALMOVE)
+- [SEANIMALMOVE GitHub organisation](https://github.com/SEANIMALMOVE)
 - [Cetacean Whistle Detection - Strait of Gibraltar](https://github.com/SEANIMALMOVE/CetaceanWhistleDetection_StraitOfGibraltar)
 
-Estos enlaces reconocen trabajo relacionado. La forma de colaboracion y las
-responsabilidades institucionales deben describirse de manera acordada por las
-partes.
+SEANIMALMOVE has concluded. These links acknowledge the project's contribution;
+ongoing work may involve different projects, institutions, and responsibilities.
 
-## Como citar y reutilizar
+## Data access
 
-Pendiente: autores, afiliaciones, cita recomendada y licencias.
+The complete acoustic recordings are too large for GitHub and are not stored
+in this repository. Researchers may submit a justified data request to
+[neus.perez@uca.es](mailto:neus.perez@uca.es) or
+[servicioacustica.inmar@uca.es](mailto:servicioacustica.inmar@uca.es).
+Access is subject to data ownership, ethical, legal, and collaboration terms.
 
+## Reuse and citation
+
+Code is released under the [MIT License](LICENSE). Data, figures, and sound
+clips explicitly identified as reusable are released under
+[CC BY 4.0](LICENSE-DATA.md). Third-party material retains its original terms.
+Please use [`CITATION.cff`](CITATION.cff) to cite this repository.
+
+## Contact
+
+**Neus Perez Gimeno**<br>
+University Institute of Marine Research (INMAR), University of Cadiz<br>
+[neus.perez@uca.es](mailto:neus.perez@uca.es)
