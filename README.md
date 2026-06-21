@@ -9,6 +9,11 @@ environment.
 > **Status:** Active and evolving repository. New methods, selected sounds,
 > metadata, and results will be added after scientific and licensing review.
 
+| Acoustic deployment in the Strait | Fin whale in the Strait of Gibraltar |
+|---|---|
+| ![Researcher supporting a diver during an acoustic equipment deployment](assets/strait-deployment.jpeg) | ![Fin whale surfacing in the Strait of Gibraltar](assets/fin-whale-andres-ramirez.jpg) |
+| Photo: Feral Films | Photo: Andrés Ramírez |
+
 ## Repository contents
 
 | Directory | Contents |
@@ -54,6 +59,8 @@ Code is released under the [MIT License](LICENSE). Data, figures, and sound
 clips explicitly identified as reusable are released under
 [CC BY 4.0](LICENSE-DATA.md). Third-party material retains its original terms.
 Please use [`CITATION.cff`](CITATION.cff) to cite this repository.
+
+Photo credits and reuse terms are documented in [`assets/README.md`](assets/README.md).
 
 ## Contact
 
