@@ -29,6 +29,17 @@ environment.
 SEANIMALMOVE has concluded. These links acknowledge the project's contribution;
 ongoing work may involve different projects, institutions, and responsibilities.
 
+## Publication
+
+- Márquez-Rodríguez, A., Pérez-Gimeno, N., Benítez-Aragón, D., Arroyo,
+  G. M., & De la Cruz, A. (2026). Iterative deep learning for cetacean whistle
+  detection in the Strait of Gibraltar. *Engineering Applications of Artificial
+  Intelligence, 167*, 113756.
+  [DOI: 10.1016/j.engappai.2026.113756](https://doi.org/10.1016/j.engappai.2026.113756)
+
+See the [`publications/`](publications/) directory for the complete publication
+record and related research outputs.
+
 ## Data access
 
 The complete acoustic recordings are too large for GitHub and are not stored
