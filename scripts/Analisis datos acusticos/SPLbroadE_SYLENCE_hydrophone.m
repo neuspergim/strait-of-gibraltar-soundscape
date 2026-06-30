@@ -1,6 +1,6 @@
 function [splOneMinute, splOneSecond] = ...
     SPLbroadE_SYLENCE_hydrophone(filePath, sensitivity, gain, ...
-    integrationTime, sampleRate)
+    integrationTime, sampleRate, conversionFactor)
 %SPLBROADE_SYLENCE_HYDROPHONE Calculate broadband SPL values.
 %   [SPLONEMINUTE, SPLONESECOND] =
 %   SPLBROADE_SYLENCE_HYDROPHONE(FILEPATH) reads a SYLENCE WAV file
@@ -11,6 +11,12 @@ function [splOneMinute, splOneSecond] = ...
 %     GAIN            Acquisition-system gain in dB (0)
 %     INTEGRATIONTIME Duration of the short integration window in seconds (1)
 %     SAMPLERATE      Sample rate in Hz (read from the WAV file by default)
+%     CONVERSIONFACTOR Factor that converts audioread's normalized WAV
+%                      values to volts (2.5 for SYLENCE recordings)
+
+if nargin < 6 || isempty(conversionFactor)
+    conversionFactor = 2.5;
+end
 
 if nargin < 5
     sampleRate = [];
@@ -40,6 +46,10 @@ end
 if integrationTime <= 0
     error('integrationTime must be greater than zero.');
 end
+if ~isscalar(conversionFactor) || ~isfinite(conversionFactor) || ...
+        conversionFactor <= 0
+    error('conversionFactor must be a positive finite scalar.');
+end
 
 samplesPerInterval = round(integrationTime * sampleRate);
 if samplesPerInterval < 1
@@ -62,7 +72,11 @@ for intervalIndex = 1:numberOfIntervals
     meanSquareVoltage(intervalIndex) = mean(intervalSignal.^2);
 end
 
-meanSquarePressure = meanSquareVoltage / voltsPerPascal^2;
+% audioread normalizes samples to [-1, 1]. According to the SYLENCE user
+% manual, multiplying by 2.5 converts these values to volts. In the
+% mean-square domain, the conversion factor must therefore be squared.
+meanSquarePressure = (meanSquareVoltage / voltsPerPascal^2) * ...
+    conversionFactor^2;
 splOneSecond = 10 * log10( ...
     meanSquarePressure / referencePressureSquared) - gain;
 
@@ -85,7 +99,8 @@ if firstRemainingSample <= numberOfSamples
     minuteMeanSquareVoltage(end + 1, 1) = mean(remainingSignal.^2);
 end
 
-minuteMeanSquarePressure = minuteMeanSquareVoltage / voltsPerPascal^2;
+minuteMeanSquarePressure = ...
+    (minuteMeanSquareVoltage / voltsPerPascal^2) * conversionFactor^2;
 splOneMinute = 10 * log10( ...
     minuteMeanSquarePressure / referencePressureSquared) - gain;
 end

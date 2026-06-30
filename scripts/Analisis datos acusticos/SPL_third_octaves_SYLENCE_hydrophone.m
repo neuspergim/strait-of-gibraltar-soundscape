@@ -1,6 +1,7 @@
 function [splOneMinute, splOneSecond] = ...
     SPL_third_octaves_SYLENCE_hydrophone(filePath, bandFilter, ...
-    sensitivity, gain, integrationTime, expectedSampleRate)
+    sensitivity, gain, integrationTime, expectedSampleRate, ...
+    conversionFactor)
 %SPL_THIRD_OCTAVES_SYLENCE_HYDROPHONE Calculate band-limited SPL values.
 %   [SPLONEMINUTE, SPLONESECOND] =
 %   SPL_THIRD_OCTAVES_SYLENCE_HYDROPHONE(FILEPATH, BANDFILTER) filters a
@@ -12,6 +13,12 @@ function [splOneMinute, splOneSecond] = ...
 %     GAIN              Acquisition-system gain in dB (0)
 %     INTEGRATIONTIME   Duration of the short interval in seconds (1)
 %     EXPECTEDSAMPLERATE Expected recording sample rate in Hz
+%     CONVERSIONFACTOR  Factor that converts audioread's normalized WAV
+%                       values to volts (2.5 for SYLENCE recordings)
+
+if nargin < 7 || isempty(conversionFactor)
+    conversionFactor = 2.5;
+end
 
 if nargin < 6
     expectedSampleRate = [];
@@ -38,6 +45,10 @@ end
 if integrationTime <= 0
     error('integrationTime must be greater than zero.');
 end
+if ~isscalar(conversionFactor) || ~isfinite(conversionFactor) || ...
+        conversionFactor <= 0
+    error('conversionFactor must be a positive finite scalar.');
+end
 
 filteredSignal = filter(bandFilter, audioSignal);
 samplesPerInterval = round(integrationTime * sampleRate);
@@ -48,15 +59,18 @@ referencePressureSquared = 1e-12; % (1 uPa)^2 in Pa^2
 
 %% SPL for each integration interval (one second by default)
 splOneSecond = calculateSpl(filteredSignal, samplesPerInterval, ...
-    voltsPerPascal, referencePressureSquared, gain, false);
+    voltsPerPascal, referencePressureSquared, gain, conversionFactor, ...
+    false);
 
 %% SPL for each minute
 splOneMinute = calculateSpl(filteredSignal, samplesPerMinute, ...
-    voltsPerPascal, referencePressureSquared, gain, true);
+    voltsPerPascal, referencePressureSquared, gain, conversionFactor, ...
+    true);
 end
 
 function spl = calculateSpl(signal, samplesPerWindow, voltsPerPascal, ...
-    referencePressureSquared, gain, includeIncompleteWindow)
+    referencePressureSquared, gain, conversionFactor, ...
+    includeIncompleteWindow)
 %CALCULATESPL Calculate RMS SPL over consecutive, non-overlapping windows.
 numberOfSamples = numel(signal);
 numberOfFullWindows = floor(numberOfSamples / samplesPerWindow);
@@ -75,6 +89,10 @@ if includeIncompleteWindow && firstRemainingSample <= numberOfSamples
     meanSquareVoltage(end + 1, 1) = mean(remainingSignal.^2);
 end
 
-meanSquarePressure = meanSquareVoltage / voltsPerPascal^2;
+% audioread normalizes samples to [-1, 1]. For SYLENCE recordings, the
+% manual specifies a factor of 2.5 to convert amplitude to volts; hence
+% the corresponding mean-square power conversion is 2.5^2.
+meanSquarePressure = (meanSquareVoltage / voltsPerPascal^2) * ...
+    conversionFactor^2;
 spl = 10 * log10(meanSquarePressure / referencePressureSquared) - gain;
 end

@@ -14,8 +14,9 @@ inputFolder = fullfile(scriptFolder, 'audio');
 outputFolder = fullfile(scriptFolder, 'results');
 
 hydrophoneSensitivity = -170.6; % dB re 1 V/uPa
-systemGain = 0;                  % dB
+systemGain = 0;                  % dB; use 20*log10(header gain) if needed
 integrationTime = 1;            % Seconds
+conversionFactor = 2.5;          % Normalized WAV value to volts (SYLENCE)
 bandsPerOctave = 3;
 filterOrder = 8;
 
@@ -94,7 +95,8 @@ for bandIndex = 1:numel(centerFrequencies)
             fileIndex, numberOfFiles, fileName);
         [splPerMinute{fileIndex}, splPerSecond{fileIndex}] = ...
             SPL_third_octaves_SYLENCE_hydrophone(filePath, bandFilter, ...
-            hydrophoneSensitivity, systemGain, integrationTime, sampleRate);
+            hydrophoneSensitivity, systemGain, integrationTime, ...
+            sampleRate, conversionFactor);
     end
 
     maximumMinuteValues = max(cellfun(@numel, splPerMinute));

@@ -14,8 +14,9 @@ outputFolder = fullfile(scriptFolder, 'results');
 outputFileName = 'SYLENCE_broadband_SPL.xlsx';
 
 hydrophoneSensitivity = -169; % dB re 1 V/uPa
-systemGain = 0;                % dB
+systemGain = 0;                % dB; use 20*log10(header gain) if needed
 integrationTime = 1;          % Seconds
+conversionFactor = 2.5;        % Normalized WAV value to volts (SYLENCE)
 
 %% Find recordings
 if ~isfolder(inputFolder)
@@ -57,7 +58,8 @@ for fileIndex = 1:numberOfFiles
 
     [splPerMinute{fileIndex}, splPerSecond{fileIndex}] = ...
         SPLbroadE_SYLENCE_hydrophone(filePath, ...
-        hydrophoneSensitivity, systemGain, integrationTime);
+        hydrophoneSensitivity, systemGain, integrationTime, [], ...
+        conversionFactor);
 
     fprintf('One-second SPL values: %d\n', ...
         numel(splPerSecond{fileIndex}));
